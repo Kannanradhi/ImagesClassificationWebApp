@@ -1,0 +1,40 @@
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="#home" class="brand" aria-label="VisionAI Home">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </span>
+      <span class="brand-name">VisionAI</span>
+    </a>
+
+    <button
+      id="nav-toggle"
+      class="nav-toggle"
+      type="button"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+
+    <nav id="primary-nav" class="nav-links" aria-label="Primary Navigation">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#about-model" class="nav-link">About Model</a>
+      <span
+        class="status-pill {{ 'status-ready' if model_ready else 'status-degraded' }}"
+        title="{{ 'ANN model loaded and ready' if model_ready else 'Model file not loaded' }}"
+      >
+        <span class="status-dot" aria-hidden="true"></span>
+        {{ 'Model Ready' if model_ready else 'Model Offline' }}
+      </span>
+    </nav>
+  </div>
+</header>
