@@ -1,0 +1,46 @@
+<section id="preview-section" class="card preview-card hidden" aria-labelledby="preview-heading">
+  <div class="card-header">
+    <div>
+      <h2 id="preview-heading" class="card-title">Image Preview</h2>
+      <p class="card-subtitle">Verify your selected image before running ANN classification.</p>
+    </div>
+    <span id="preview-status-badge" class="chip chip-info">Ready to Predict</span>
+  </div>
+
+  <div class="preview-body">
+    <div class="preview-frame">
+      <img id="preview-image" class="preview-image" src="" alt="Selected upload preview">
+    </div>
+
+    <div class="preview-details">
+      <dl class="file-meta-list">
+        <div class="file-meta-item">
+          <dt>Filename</dt>
+          <dd id="preview-filename" class="mono-text">—</dd>
+        </div>
+        <div class="file-meta-item">
+          <dt>Dimensions</dt>
+          <dd id="preview-dimensions">—</dd>
+        </div>
+        <div class="file-meta-item">
+          <dt>File Size</dt>
+          <dd id="preview-filesize">—</dd>
+        </div>
+      </dl>
+
+      <div id="predict-progress" class="progress-indicator hidden" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <span>Preprocessing to 32&times;32 RGB and running ANN inference&hellip;</span>
+      </div>
+
+      <div class="action-buttons">
+        <button id="predict-btn" class="btn btn-primary" type="button">
+          <span class="btn-label">Predict Image</span>
+        </button>
+        <button id="clear-btn" class="btn btn-secondary" type="button">
+          Clear Image
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
