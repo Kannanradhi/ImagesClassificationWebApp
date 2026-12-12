@@ -1,0 +1,51 @@
+<section
+  id="prediction-result-section"
+  class="card result-card hidden"
+  aria-labelledby="result-heading"
+  aria-live="polite"
+>
+  <div class="card-header">
+    <div>
+      <h2 id="result-heading" class="card-title">Prediction Result</h2>
+      <p class="card-subtitle">CIFAR-10 ANN classification output</p>
+    </div>
+    <span id="prediction-status-pill" class="chip chip-success">Prediction Complete</span>
+  </div>
+
+  <div class="result-grid">
+    <div class="result-preview-panel">
+      <div class="result-image-wrap">
+        <img id="result-image" class="result-image" src="" alt="Classified image preview">
+      </div>
+      <p id="result-image-caption" class="result-image-caption">—</p>
+    </div>
+
+    <div class="result-metrics-panel">
+      <div class="primary-prediction-box">
+        <div class="prediction-label-group">
+          <span class="prediction-overline">Predicted Object</span>
+          <h3 id="predicted-class" class="predicted-class">—</h3>
+        </div>
+        <div class="prediction-confidence-group">
+          <span class="prediction-overline">Model Confidence</span>
+          <span id="predicted-confidence" class="predicted-confidence">0.00%</span>
+        </div>
+      </div>
+
+      <div class="top-predictions-block">
+        <h4 class="top-predictions-title">Top 3 Predictions</h4>
+        <ul id="top-predictions-list" class="top-predictions-list"></ul>
+      </div>
+
+      <p id="confidence-disclaimer" class="confidence-disclaimer">
+        Model prediction confidence reflects softmax output probabilities, not guaranteed classification accuracy.
+      </p>
+
+      <div class="result-actions">
+        <button id="result-clear-btn" class="btn btn-secondary" type="button">
+          Clear &amp; Upload Another Image
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

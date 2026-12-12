@@ -1,0 +1,20 @@
+services:
+  visionai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: visionai-cifar10
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_ENV: production
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production-secret-key}
+      MODEL_PATH: /app/models/img_intel.h5
+      TEMP_UPLOAD_DIR: /app/instance/temp_uploads
+      MAX_UPLOAD_SIZE_MB: ${MAX_UPLOAD_SIZE_MB:-5}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_DIR: /app/logs
+    volumes:
+      - ./models:/app/models:ro
+      - ./logs:/app/logs
+    restart: unless-stopped

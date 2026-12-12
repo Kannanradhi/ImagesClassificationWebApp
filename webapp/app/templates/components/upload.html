@@ -1,0 +1,53 @@
+<section class="card upload-card" aria-labelledby="upload-heading">
+  <div class="card-header">
+    <div>
+      <h2 id="upload-heading" class="card-title">Upload Image</h2>
+      <p class="card-subtitle">Select an image to classify across 10 CIFAR-10 object categories.</p>
+    </div>
+    <span class="chip">RGB &rarr; 32&times;32</span>
+  </div>
+
+  <div
+    id="drop-zone"
+    class="drop-zone"
+    role="button"
+    tabindex="0"
+    aria-label="Drag and drop an image here, or press Enter to browse files"
+  >
+    <input
+      id="image-input"
+      class="sr-only"
+      type="file"
+      name="image"
+      accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+    >
+
+    <div class="drop-zone-icon" aria-hidden="true">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+    </div>
+
+    <p class="drop-zone-primary">Drag and drop your image here</p>
+    <p class="drop-zone-secondary">
+      or <span id="browse-trigger" class="browse-link">browse files</span>
+    </p>
+
+    <div class="upload-meta">
+      <span>Supported formats: JPG, JPEG, PNG</span>
+      <span class="meta-divider" aria-hidden="true">&bull;</span>
+      <span>Maximum size: {{ max_upload_size_mb }} MB</span>
+    </div>
+  </div>
+
+  <div id="upload-error" class="inline-alert hidden" role="alert">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="8" x2="12" y2="12"/>
+      <line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <span id="upload-error-text"></span>
+  </div>
+</section>
